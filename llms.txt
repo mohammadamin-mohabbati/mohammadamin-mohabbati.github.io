@@ -1,0 +1,30 @@
+# Mohammad Amin Mohabbati — Software Developer
+
+> Personal portfolio of Mohammad Amin Mohabbati (محمدامین محبتی), a software developer.
+> Bilingual: Persian (RTL, default) and English.
+
+## Identity
+- Name: Mohammad Amin Mohabbati / محمدامین محبتی
+- Role: Software Developer / توسعه‌دهنده نرم‌افزار
+- Education: Technical trainee, Network & Software
+- Approach: builds software products; uses AI as a development accelerator while keeping analysis, design and decisions on his own side.
+
+## Skills
+- Web & Frontend: HTML5, CSS3, JavaScript, TypeScript, React, Next.js
+- Backend & Automation: Python, Django
+
+## Projects
+- TaskYar (تسک‌یار): Android task-management app with a smart approach for simpler, more organized daily work. No public release link yet.
+- FroshYar (فروش‌یار): sales-management app, currently in development; details and release will be introduced later.
+
+## Contact
+- Phone: 0914 369 5567
+- Email: mohammadaminmohabbatii@gmail.com
+- Telegram: https://t.me/mohammadamin_mohabbati
+- GitHub: https://github.com/mohammadamin-mohabbati
+- Instagram: https://instagram.com/mr_.mohabbati
+
+## Pages
+- Persian (default): https://mohammadamin-mohabbati.github.io/
+- English: https://mohammadamin-mohabbati.github.io/en/
+- Sitemap: https://mohammadamin-mohabbati.github.io/sitemap.xml

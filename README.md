@@ -1,28 +1,67 @@
-# وب‌سایت شخصی محمد امین | Mohammad Amin — Personal Site
+# وب‌سایت شخصی محمدامین محبتی — Portfolio v3
 
-**لینک زنده:** https://mohammadamin-mohabbati.github.io/
+سایت رزومه و پورتفولیو استاتیک (HTML/CSS/JS خالص) — فارسی RTL + انگلیسی LTR، تم دارک/لایت، طراحی پرمیوم مینیمال با جلوه‌های سه‌بعدی.
 
-وب‌سایت رزومه و پورتفولیوی شخصی — تک‌فایل، دوزبانه (فارسی/انگلیسی)، با تم تاریک و روشن.
+- نسخه فارسی: https://mohammadamin-mohabbati.github.io/
+- نسخه انگلیسی: https://mohammadamin-mohabbati.github.io/en/
 
-A single-file, bilingual (FA/EN) personal portfolio with dark & light themes. No build step, no external dependencies — even the Persian font (Vazirmatn) is embedded, so it works fully offline.
+## ساختار پروژه
 
-## ویژگی‌ها | Features
+```
+├── index.html            ← صفحه فارسی (متن bake شده در HTML — بدون وابستگی به JS)
+├── en/index.html         ← صفحه انگلیسی
+├── assets/               ← تصاویر بهینه (WebP) + فونت Vazirmatn
+│   └── fonts/
+├── robots.txt            ← مجاز برای همه ربات‌ها + لینک Sitemap
+├── sitemap.xml           ← دو URL با hreflang (fa / en / x-default)
+├── llms.txt              ← خلاصه ساختاریافته برای موتورهای جست‌وجوی AI (GEO)
+└── src/                  ← سورس قابل ویرایش
+    ├── data/content.json ← همه متن‌ها، مهارت‌ها، پروژه‌ها و اطلاعات تماس (فقط این فایل را ویرایش کنید)
+    ├── template/style.css← استایل سایت
+    ├── template/app.js   ← تعاملات (تم، منو، اسکرول‌اسپای، پارالاکس سه‌بعدی، تیلت کارت‌ها)
+    ├── icons/            ← آیکون‌های SVG برندها
+    ├── assets_src/       ← تصاویر خام بهینه‌شده + فونت
+    └── build_site.py     ← بیلدکننده (محتوای JSON را در HTML نهایی می‌کند)
+```
 
-- دوزبانه فارسی/انگلیسی با تغییر خودکار جهت RTL/LTR
-- تم تاریک و روشن با ذخیره انتخاب کاربر
-- پس‌زمینه تعاملی شبکه عصبی (Canvas) با احترام به `prefers-reduced-motion`
-- معرفی پروژه‌ها، گردش‌کار توسعه چندعاملی (Vibe Coding) و راه‌های ارتباطی
-- استایل چاپ تمیز (Ctrl+P → ذخیره PDF)
-- ریسپانسیو کامل از ۳۲۰px تا دسکتاپ + دسترس‌پذیری (skip-link، aria، کنتراست)
+## ویرایش محتوا و بیلد مجدد
 
-## تکنولوژی | Stack
+1. `src/data/content.json` را ویرایش کنید (متن‌ها، مهارت‌ها، پروژه‌ها، لینک‌ها).
+2. بیلد:
 
-HTML + CSS + JavaScript خالص — بدون هیچ فریم‌ورک و بدون build step.
+```bash
+python3 src/build_site.py .
+```
 
-## ارتباط | Contact
+(خروجی در همین پوشه جایگزین می‌شود؛ پوشه `dist` ساخته نمی‌شود.)
 
-- ایمیل: mohammadaminmohabbatii@gmail.com
-- تلفن: 09143695567
-- گیت‌هاب: [@mohammadamin-mohabbati](https://github.com/mohammadamin-mohabbati)
+3. کامیت و پوش → GitHub Pages به‌صورت خودکار به‌روز می‌شود (۱ تا ۲ دقیقه).
 
-© 2026 Mohammad Amin
+پیش‌نیاز: فقط Python 3 (بدون هیچ پکیج خارجی).
+
+## دیپلوی
+
+هیچ سرور یا Build-Step جداگانه‌ای لازم نیست؛ GitHub Pages مستقیماً از شاخه `main` سرو می‌کند.
+- Settings → Pages → Source: «Deploy from a branch» → Branch: `main` / `(root)`.
+
+## اتصال دامنه اختصاصی (مثلاً mmohabbati.ir)
+
+1. در `src/data/content.json` مقدار `site.url` را به `https://mmohabbati.ir` تغییر دهید و بیلد بگیرید — canonical، hreflang، sitemap، llms.txt و OG همه به‌طور خودکار به دامنه جدید می‌روند.
+2. در تنظیمات DNS دامنه، یک رکورد `A` به IPهای GitHub Pages و یک `CNAME` برای `www` به `mohammadamin-mohabbati.github.io` تنظیم کنید (فهرست رسمی IPها: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
+3. در GitHub: Settings → Pages → Custom domain را وارد و Enforce HTTPS را فعال کنید.
+4. بعد از انتشار، دامنه جدید را در Google Search Console هم ثبت کنید.
+
+## ثبت در Google Search Console
+
+1. وارد https://search.google.com/search-console شوید و با اکانت گوگل لاگین کنید.
+2. «Add property» → نوع `URL prefix` → آدرس https://mohammadamin-mohabbati.github.io/
+3. مالکیت را تأیید کنید (ساده‌ترین راه: فایل HTML گوگل را دانلود و ریشهٔ همین ریپو بگذارید و پوش کنید، یا از DNS اگر دامنه دارید).
+4. در بخش Sitemaps آدرس `sitemap.xml` را ثبت کنید.
+5. برای نسخه انگلیسی نیازی به پراپرتی جدا نیست؛ همان sitemap هر دو URL را دارد.
+
+## نکات فنی
+
+- SEO/GEO: متن‌ها داخل HTML نهایی است (بدون رندر سمت کلاینت)، Structured Data (Person/ProfilePage/WebSite/MobileApplication)، Open Graph + Twitter Card، hreflang دوزبانه، sitemap و robots.txt و llms.txt.
+- عملکرد: بدون هیچ کتابخانه خارجی؛ فونت variable با preload؛ تصاویر WebP با srcset و lazy-load (هیرو و آواتار با اولویت بالا)؛ کل صفحه HTML ≈ 70KB.
+- دسترس‌پذیری: skip-link، aria-labelها، تمرکز واضح، پشتیبانی prefers-reduced-motion.
+- تم: پیش‌فرض تاریک؛ احترام به prefers-color-scheme و ذخیره انتخاب کاربر در localStorage.
