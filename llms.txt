@@ -17,6 +17,16 @@
 - TaskYar (تسک‌یار): Android task-management app with a smart approach for simpler, more organized daily work. No public release link yet.
 - FroshYar (فروش‌یار): sales-management app, currently in development; details and release will be introduced later.
 
+## FAQ (short factual answers)
+- Q: محمدامین محبتی کیست؟
+  A: محمدامین محبتی توسعه‌دهنده نرم‌افزار است؛ مسیر او از آموزش رشتهٔ «شبکه و نرم‌افزار» شروع شده و امروز بر ساخت محصولات وب و موبایل تمرکز دارد.
+- Q: چه مهارت‌هایی دارد؟
+  A: در فرانت‌اند با HTML، CSS، JavaScript، TypeScript، React و Next.js و در بک‌اند با Python و Django کار می‌کند.
+- Q: چه پروژه‌هایی دارد؟
+  A: تسک‌یار؛ اپلیکیشن اندرویدی مدیریت تسک‌ها با رویکرد هوشمند، و فروش‌یار؛ اپلیکیشن مدیریت فروش که در مرحلهٔ توسعه است.
+- Q: چطور می‌توان با او ارتباط گرفت؟
+  A: از طریق تلفن 09143695567، ایمیل mohammadaminmohabbatii@gmail.com، تلگرام @mohammadamin_mohabbati یا گیت‌هاب؛ سریع‌ترین راه، تلگرام و ایمیل است.
+
 ## Contact
 - Phone: 0914 369 5567
 - Email: mohammadaminmohabbatii@gmail.com
