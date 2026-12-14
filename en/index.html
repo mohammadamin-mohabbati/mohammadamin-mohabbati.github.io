@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohammad Amin Mohabbati — Software Developer</title>
-<meta name="description" content="Personal website of Mohammad Amin Mohabbati, Software Developer; skills (Python, JavaScript, React, Django and more), real projects like TaskYar and FroshYar, and direct contact channels.">
+<meta name="description" content="Personal website of Mohammad Amin Mohabbati, Software Developer; skills in Python, JavaScript, React and Django, projects like TaskYar and FroshYar, and direct contact channels.">
 <meta name="author" content="Mohammad Amin Mohabbati">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="preload" href="../assets/fonts/Vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="Mohammad Amin Mohabbati">
 <meta property="og:url" content="https://mohammadamin-mohabbati.github.io/en/">
 <meta property="og:title" content="Mohammad Amin Mohabbati — Software Developer">
-<meta property="og:description" content="Personal website of Mohammad Amin Mohabbati, Software Developer; skills (Python, JavaScript, React, Django and more), real projects like TaskYar and FroshYar, and direct contact channels.">
+<meta property="og:description" content="Personal website of Mohammad Amin Mohabbati, Software Developer; skills in Python, JavaScript, React and Django, projects like TaskYar and FroshYar, and direct contact channels.">
 <meta property="og:image" content="https://mohammadamin-mohabbati.github.io/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,7 +29,7 @@
 <meta property="profile:username" content="mohammadamin-mohabbati">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mohammad Amin Mohabbati — Software Developer">
-<meta name="twitter:description" content="Personal website of Mohammad Amin Mohabbati, Software Developer; skills (Python, JavaScript, React, Django and more), real projects like TaskYar and FroshYar, and direct contact channels.">
+<meta name="twitter:description" content="Personal website of Mohammad Amin Mohabbati, Software Developer; skills in Python, JavaScript, React and Django, projects like TaskYar and FroshYar, and direct contact channels.">
 <meta name="twitter:image" content="https://mohammadamin-mohabbati.github.io/assets/og-image.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1016'/%3E%3Ctext x='32' y='42' font-size='30' font-family='monospace' fill='%232fd6b4' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="../assets/avatar.webp">
@@ -252,6 +252,8 @@ html[data-theme="light"] .theme-toggle .moon { display: none; }
 /* ---------- layout ---------- */
 .container { max-width: var(--maxw); margin: 0 auto; padding-inline: 24px; min-width: 0; }
 section { padding: clamp(70px, 9vw, 116px) 0; scroll-margin-top: calc(var(--header-h) + 8px); }
+/* skip layout/paint work for offscreen sections (main-thread + TBT win) */
+section:not(.hero) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 .section-head { max-width: 660px; margin-bottom: clamp(36px, 5vw, 56px); }
 .kicker {
   display: inline-block; direction: ltr; unicode-bidi: isolate;
@@ -522,7 +524,7 @@ html[data-theme="dark"] .icon-javascript { --brand: #f0db4f; }
       <h1 class="ent" style="--d:.05s">Mohammad Amin Mohabbati</h1>
       <div class="role ent" style="--d:.12s">Software Developer</div>
       <span class="role-en ent" style="--d:.18s">MOHAMMAD AMIN MOHABBATI</span>
-      <p class="lead ent" style="--d:.24s">I build software — from modern web applications to practical mobile tools. What drives me is the moment ideas turn into real products through code and AI.</p>
+      <p class="lead ent" style="--d:.24s">I build software — from modern web applications to practical mobile tools. What drives me is the moment ideas turn into shipped products through code and AI.</p>
       <div class="hero-ctas ent" style="--d:.32s">
         <a class="btn btn-primary" href="#projects">View Projects<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         <a class="btn btn-ghost" href="#contact">Contact Me</a>
@@ -581,7 +583,7 @@ html[data-theme="dark"] .icon-javascript { --brand: #f0db4f; }
 <article class="card proj-featured">
   <div class="proj-visual">
     <div class="proj-banner">
-      <img src="../assets/taskyar-banner.webp" srcset="../assets/taskyar-banner-640.webp 640w, ../assets/taskyar-banner.webp 1280w"
+      <img src="../assets/taskyar-banner.webp" srcset="../assets/taskyar-banner-640.webp 640w, ../assets/taskyar-banner-960.webp 960w, ../assets/taskyar-banner.webp 1280w"
            sizes="(max-width: 980px) 92vw, 540px" alt="TaskYar — TASKYAR"
            width="1280" height="720" loading="lazy" decoding="async">
     </div>
