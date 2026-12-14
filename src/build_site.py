@@ -63,6 +63,10 @@ def copy_assets(rel_out):
         shutil.copy2(os.path.join(src, f), os.path.join(dst, f))
     shutil.copy2(os.path.join(src, "Vazirmatn-var.woff2"),
                  os.path.join(dst, "fonts", "Vazirmatn-var.woff2"))
+    # GitHub Pages custom domain marker (repo root)
+    cname = os.path.join(BASE, "CNAME")
+    if os.path.exists(cname):
+        shutil.copy2(cname, os.path.join(rel_out, "CNAME"))
 
 FONT_FACE = """
 @font-face {{
@@ -245,7 +249,6 @@ def render_page(lang):
 <meta property="og:image:alt" content="{SITE["name"]} — {SITE["role"]["en"]}">
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:locale:alternate" content="{og_alt}">
-<meta property="profile:username" content="mohammadamin-mohabbati">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{t["title"]}">
 <meta name="twitter:description" content="{t["description"]}">

@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://mohammadamin-mohabbati.github.io/</loc>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://mohammadamin-mohabbati.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mohammadamin-mohabbati.github.io/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammadamin-mohabbati.github.io/"/>
+    <loc>https://mmohabbati.ir/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mmohabbati.ir/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmohabbati.ir/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmohabbati.ir/"/>
   </url>
   <url>
-    <loc>https://mohammadamin-mohabbati.github.io/en/</loc>
-    <xhtml:link rel="alternate" hreflang="fa" href="https://mohammadamin-mohabbati.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mohammadamin-mohabbati.github.io/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohammadamin-mohabbati.github.io/"/>
+    <loc>https://mmohabbati.ir/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://mmohabbati.ir/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmohabbati.ir/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmohabbati.ir/"/>
   </url>
 </urlset>

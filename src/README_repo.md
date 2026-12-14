@@ -2,8 +2,8 @@
 
 سایت رزومه و پورتفولیو استاتیک (HTML/CSS/JS خالص) — فارسی RTL + انگلیسی LTR، تم دارک/لایت، طراحی پرمیوم مینیمال با جلوه‌های سه‌بعدی.
 
-- نسخه فارسی: https://mohammadamin-mohabbati.github.io/
-- نسخه انگلیسی: https://mohammadamin-mohabbati.github.io/en/
+- نسخه فارسی: https://mmohabbati.ir/
+- نسخه انگلیسی: https://mmohabbati.ir/en/
 
 ## ساختار پروژه
 
@@ -49,14 +49,16 @@ python3 src/build_site.py .
 ## اتصال دامنه اختصاصی (مثلاً mmohabbati.ir)
 
 1. در `src/data/content.json` مقدار `site.url` را به `https://mmohabbati.ir` تغییر دهید و بیلد بگیرید — canonical، hreflang، sitemap، llms.txt و OG همه به‌طور خودکار به دامنه جدید می‌روند.
-2. در تنظیمات DNS دامنه، یک رکورد `A` به IPهای GitHub Pages و یک `CNAME` برای `www` به `mohammadamin-mohabbati.github.io` تنظیم کنید (فهرست رسمی IPها: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
+2. در تنظیمات DNS دامنه، برای دامنهٔ اصلی (`mmohabbati.ir`) چهار رکورد `A` با IPهای GitHub Pages بسازید:
+   `185.199.108.153` · `185.199.109.153` · `185.199.110.153` · `185.199.111.153`
+   و برای `www` یک رکورد `CNAME` به `mohammadamin-mohabbati.github.io` (فایل CNAME در ریشهٔ ریپو هم با همین دامنه هست).
 3. در GitHub: Settings → Pages → Custom domain را وارد و Enforce HTTPS را فعال کنید.
 4. بعد از انتشار، دامنه جدید را در Google Search Console هم ثبت کنید.
 
 ## ثبت در Google Search Console
 
 1. وارد https://search.google.com/search-console شوید و با اکانت گوگل لاگین کنید.
-2. «Add property» → نوع `URL prefix` → آدرس https://mohammadamin-mohabbati.github.io/
+2. «Add property» → نوع `URL prefix` → آدرس https://mmohabbati.ir/
 3. مالکیت را تأیید کنید (ساده‌ترین راه: فایل HTML گوگل را دانلود و ریشهٔ همین ریپو بگذارید و پوش کنید، یا از DNS اگر دامنه دارید).
 4. در بخش Sitemaps آدرس `sitemap.xml` را ثبت کنید.
 5. برای نسخه انگلیسی نیازی به پراپرتی جدا نیست؛ همان sitemap هر دو URL را دارد.

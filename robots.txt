@@ -38,4 +38,4 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
-Sitemap: https://mohammadamin-mohabbati.github.io/sitemap.xml
+Sitemap: https://mmohabbati.ir/sitemap.xml

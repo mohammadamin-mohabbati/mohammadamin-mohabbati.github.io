@@ -6,7 +6,7 @@
 ## Identity
 - Name: Mohammad Amin Mohabbati / محمدامین محبتی
 - Role: Software Developer / توسعه‌دهنده نرم‌افزار
-- Resume (PDF): https://mohammadamin-mohabbati.github.io/assets/resume.pdf
+- Resume (PDF): https://mmohabbati.ir/assets/resume.pdf
 - TaskYar app: released on Myket — https://myket.ir/app/com.htmltoapk.taskyar
 - Approach: builds software products; uses AI as a development accelerator while keeping analysis, design and decisions on his own side.
 
@@ -36,6 +36,6 @@
 - LinkedIn: https://www.linkedin.com/in/mohammadamin-mohabbati-060544456
 
 ## Pages
-- Persian (default): https://mohammadamin-mohabbati.github.io/
-- English: https://mohammadamin-mohabbati.github.io/en/
-- Sitemap: https://mohammadamin-mohabbati.github.io/sitemap.xml
+- Persian (default): https://mmohabbati.ir/
+- English: https://mmohabbati.ir/en/
+- Sitemap: https://mmohabbati.ir/sitemap.xml
