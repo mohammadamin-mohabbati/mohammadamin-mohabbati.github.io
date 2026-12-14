@@ -41,8 +41,10 @@ python3 src/build_site.py .
 
 ## دیپلوی
 
-هیچ سرور یا Build-Step جداگانه‌ای لازم نیست؛ GitHub Pages مستقیماً از شاخه `main` سرو می‌کند.
-- Settings → Pages → Source: «Deploy from a branch» → Branch: `main` / `(root)`.
+دیپلوی از طریق **GitHub Actions** انجام می‌شود (`.github/workflows/deploy.yml`):
+هر push به `main` → بیلد و انتشار خودکار در حدود ۳۰ ثانیه تا ۱ دقیقه.
+
+نکته: بیلد legacy («Deploy from a branch») برای این مخزن به‌طور پایدار خطا و توقف می‌داد؛ به همین دلیل Pages به حالت `workflow` مهاجرت کرده است. اگر خواستید برگردید: Settings → Pages → Build and deployment → Source → «GitHub Actions» (وضعیت فعلی) یا «Deploy from a branch».
 
 ## اتصال دامنه اختصاصی (مثلاً mmohabbati.ir)
 

@@ -101,13 +101,20 @@ def json_ld(lang):
          "applicationCategory": "MobileApplication",
          "operatingSystem": "Android",
          "author": {"@id": f"{URL}/#person"}},
+        {"@type": "FAQPage", "@id": f"{URL}/#faq",
+         "inLanguage": lang,
+         "mainEntity": [
+             {"@type": "Question", "name": item["q"],
+              "acceptedAnswer": {"@type": "Answer", "text": item["a"]}}
+             for item in t["faq"]["items"]
+         ]},
     ]
     return json.dumps({"@context": "https://schema.org", "@graph": graph},
                       ensure_ascii=False, separators=(",", ":"))
 
 # ---------------- page render ----------------
 NAV = [("home", "#home"), ("about", "#about"), ("skills", "#skills"),
-       ("projects", "#projects"), ("education", "#education"), ("contact", "#contact")]
+       ("projects", "#projects"), ("education", "#education"), ("faq", "#faq"), ("contact", "#contact")]
 
 def render_page(lang):
     t = C["i18n"][lang]
@@ -134,7 +141,7 @@ def render_page(lang):
             label = C["skills"]["labels"][item]
             rows += (f'<div class="skill-row"><span class="skill-icon icon-{item}">{fill_icon(item)}</span>'
                      f'<span class="s-name">{label}</span><span class="s-tag">{label.upper()}</span></div>')
-        groups_html += (f'<div class="card spot tilt skill-group reveal">'
+        groups_html += (f'<div class="card skill-group">'
                         f'<h3>{g["name"][lang]}</h3><p class="g-sub">{t["skills"]["lead"]}</p>{rows}</div>')
 
     # ---- projects ----
@@ -146,18 +153,17 @@ def render_page(lang):
         tags = "".join(f'<span class="chip">{b[lang]}</span>' for b in p["badges"])
         if p["featured"]:
             projs_html += f'''
-<article class="card spot tilt proj-featured reveal" style="--d:{i * .08}s">
+<article class="card proj-featured">
   <div class="proj-visual">
     <div class="proj-banner">
       <img src="{rel}{p["banner"]}" srcset="{rel}{p["bannerSmall"]} 640w, {rel}{p["banner"]} 1280w"
            sizes="(max-width: 980px) 92vw, 540px" alt="{p["name"][lang]} — {p["latin"]}"
            width="1280" height="720" loading="lazy" decoding="async">
     </div>
-    <img class="proj-logo" src="{rel}{p["logo"]}" alt="{p["name"][lang]} logo" width="74" height="74" loading="lazy" decoding="async">
   </div>
   <div class="proj-body">
     <div class="proj-topline">{topline}{badges}</div>
-    <h3 class="proj-name">{p["name"][lang]}</h3>
+    <h3 class="proj-name"><img class="p-logo" src="{rel}{p["logo"]}" alt="" width="44" height="44" loading="lazy" decoding="async">{p["name"][lang]}</h3>
     <div class="proj-latin">{p["latin"]}</div>
     <p class="proj-desc">{p["desc"][lang]}</p>
     <div class="proj-tags">{tags}</div>
@@ -165,7 +171,7 @@ def render_page(lang):
 </article>'''
         else:
             projs_html += f'''
-<article class="card spot proj-simple reveal" style="--d:{i * .08}s">
+<article class="card proj-simple">
   <div class="status-line">{badge}</div>
   <div class="visual" role="img" aria-label="{p["name"][lang]}"></div>
   <h3 class="proj-name">{p["name"][lang]}</h3>
@@ -186,7 +192,7 @@ def render_page(lang):
     contacts_html = ""
     for i, (_, ic, lab, val, href, rl) in enumerate(contacts):
         reltxt = f' rel="{rl}"' if rl else ""
-        contacts_html += (f'<a class="card spot tilt contact-card reveal" style="--d:{i * .06}s" '
+        contacts_html += (f'<a class="card is-link contact-card" '
                           f'href="{href}"{reltxt}><span class="c-icon">{ic}</span><span class="c-label">{lab}</span>'
                           f'<span class="c-value">{val}</span></a>')
 
@@ -194,14 +200,13 @@ def render_page(lang):
         f'<a href="{SITE[s]["url"]}" rel="noopener" aria-label="{s}" target="_blank">{fill_icon(s)}</a>'
         for s in ["github", "telegram", "instagram"])
 
-    chips = [("react", "React"), ("typescript", "TypeScript"), ("python", "Python")]
-    chips_html = "".join(
-        f'<span class="float-chip chip-{i + 1}">{fill_icon(n)}<span>{l}</span></span>'
-        for i, (n, l) in enumerate(chips))
-
     facts = "".join(
-        f'<div class="fact"><span class="k">{f["label"]}</span><span class="v">{f["value"]}</span></div>'
+        f'<tr><th scope="row">{f["label"]}</th><td>{f["value"]}</td></tr>'
         for f in t["about"]["facts"])
+
+    faq_html = "".join(
+        f'<div class="card faq-item"><h3>{item["q"]}</h3><p>{item["a"]}</p></div>'
+        for item in t["faq"]["items"])
 
     foot_links = "".join(f'<a href="{h}">{t["nav"][k]}</a>' for k, h in NAV)
 
@@ -219,8 +224,8 @@ def render_page(lang):
 <link rel="alternate" hreflang="en" href="{URL}/en/">
 <link rel="alternate" hreflang="x-default" href="{URL}/">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#080c17" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f6f7fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1016" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="{SITE["name"]}">
 <meta property="og:url" content="{canonical}">
@@ -237,7 +242,7 @@ def render_page(lang):
 <meta name="twitter:title" content="{t["title"]}">
 <meta name="twitter:description" content="{t["description"]}">
 <meta name="twitter:image" content="{URL}/assets/og-image.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080c17'/%3E%3Ctext x='32' y='42' font-size='30' font-family='monospace' fill='%237d8dff' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1016'/%3E%3Ctext x='32' y='42' font-size='30' font-family='monospace' fill='%232fd6b4' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="{rel}assets/avatar.webp">
 <link rel="preload" as="image" href="{rel}assets/hero-fullbody.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="{rel}assets/fonts/Vazirmatn-var.woff2" crossorigin>
@@ -278,22 +283,21 @@ def render_page(lang):
 <section id="home" class="hero">
   <div class="container hero-grid">
     <div class="hero-text">
-      <span class="hero-kicker reveal"><span class="dot"></span>{t["hero"]["kicker"]}</span>
-      <h1 class="reveal" style="--d:.05s">{name}</h1>
-      <div class="role reveal" style="--d:.1s">{t["hero"]["role"]}</div>
-      <span class="role-en reveal" style="--d:.12s">{SITE["name"].upper()}</span>
-      <p class="lead reveal" style="--d:.15s">{t["hero"]["lead"]}</p>
-      <div class="hero-ctas reveal" style="--d:.2s">
+      <span class="hero-kicker ent" style="--d:.05s"><span class="dot"></span>{t["hero"]["kicker"]}</span>
+      <h1 class="ent" style="--d:.12s">{name}</h1>
+      <div class="role ent" style="--d:.19s">{t["hero"]["role"]}</div>
+      <span class="role-en ent" style="--d:.24s">{SITE["name"].upper()}</span>
+      <p class="lead ent" style="--d:.3s">{t["hero"]["lead"]}</p>
+      <div class="hero-ctas ent" style="--d:.38s">
         <a class="btn btn-primary" href="#projects">{t["hero"]["ctaProjects"]}{CUSTOM["arrow"]}</a>
         <a class="btn btn-ghost" href="#contact">{t["hero"]["ctaContact"]}</a>
       </div>
     </div>
-    <div class="stage reveal" style="--d:.18s">
+    <div class="stage ent" style="--d:.2s">
       <div class="stage-inner">
         <div class="photo-glow"></div>
         <img class="hero-photo" src="{rel}assets/hero-fullbody.webp" alt="{t["hero"]["photoAlt"]}"
-             width="490" height="1100" fetchpriority="high" decoding="async">
-        {chips_html}
+             width="671" height="1150" fetchpriority="high" decoding="async">
       </div>
     </div>
   </div>
@@ -303,18 +307,23 @@ def render_page(lang):
 <!-- ================= ABOUT ================= -->
 <section id="about">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <span class="kicker">{t["about"]["kicker"]}</span>
       <h2 class="h2">{t["about"]["title"]}</h2>
     </div>
     <div class="about-grid">
-      <div class="about-text reveal">
+      <div class="about-text">
         <p>{t["about"]["p1"]}</p>
         <p>{t["about"]["p2"]}</p>
       </div>
-      <div class="card spot tilt facts-card reveal" style="--d:.1s">
+      <div class="card facts-card">
         <h3 class="facts-title">{CUSTOM["spark"]}{t["about"]["factsTitle"]}</h3>
-        {facts}
+        <table class="facts-table">
+          <caption>{t["about"]["factsCaption"]}</caption>
+          <tbody>
+            {facts}
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -323,7 +332,7 @@ def render_page(lang):
 <!-- ================= SKILLS ================= -->
 <section id="skills">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <span class="kicker">{t["skills"]["kicker"]}</span>
       <h2 class="h2">{t["skills"]["title"]}</h2>
       <p class="lead">{t["skills"]["lead"]}</p>
@@ -335,7 +344,7 @@ def render_page(lang):
 <!-- ================= PROJECTS ================= -->
 <section id="projects">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <span class="kicker">{t["projects"]["kicker"]}</span>
       <h2 class="h2">{t["projects"]["title"]}</h2>
       <p class="lead">{t["projects"]["lead"]}</p>
@@ -347,11 +356,11 @@ def render_page(lang):
 <!-- ================= EDUCATION ================= -->
 <section id="education">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <span class="kicker">{t["education"]["kicker"]}</span>
       <h2 class="h2">{t["education"]["title"]}</h2>
     </div>
-    <div class="card spot tilt edu-card reveal">
+    <div class="card edu-card">
       <div class="edu-icon">{CUSTOM["cap"]}</div>
       <div>
         <h3>{t["education"]["field"]}</h3>
@@ -361,16 +370,28 @@ def render_page(lang):
   </div>
 </section>
 
+<!-- ================= FAQ (AEO) ================= -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">{t["faq"]["kicker"]}</span>
+      <h2 class="h2">{t["faq"]["title"]}</h2>
+      <p class="lead">{t["faq"]["lead"]}</p>
+    </div>
+    <div class="faq-list">{faq_html}</div>
+  </div>
+</section>
+
 <!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <span class="kicker">{t["contact"]["kicker"]}</span>
       <h2 class="h2">{t["contact"]["title"]}</h2>
       <p class="lead">{t["contact"]["lead"]}</p>
     </div>
     <div class="contact-grid">{contacts_html}</div>
-    <p class="contact-note reveal">{CUSTOM["info"]}<span>{"برای شروع گفت‌وگو، تلگرام یا ایمیل انتخاب سریع‌تری هستند." if lang == "fa" else "Telegram or email is usually the quickest way to start a conversation."}</span></p>
+    <p class="contact-note">{CUSTOM["info"]}<span>{"برای شروع گفت‌وگو، تلگرام یا ایمیل انتخاب سریع‌تری هستند." if lang == "fa" else "Telegram or email is usually the quickest way to start a conversation."}</span></p>
   </div>
 </section>
 </main>
@@ -407,7 +428,48 @@ def render_page(lang):
 # ---------------- extra SEO files ----------------
 def write_seo_files(out):
     with open(os.path.join(out, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n")
+        f.write(f"""# {SITE["name"]} — personal portfolio
+User-agent: *
+Allow: /
+
+# Explicit welcome for search & AI answer engines (SEO / GEO / AEO)
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: Googlebot-Image
+Allow: /
+User-agent: DuckDuckBot
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: anthropic-ai
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: meta-externalagent
+Allow: /
+User-agent: YouBot
+Allow: /
+
+Sitemap: {URL}/sitemap.xml
+""")
 
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(f'''<?xml version="1.0" encoding="UTF-8"?>
@@ -429,6 +491,7 @@ def write_seo_files(out):
 ''')
 
     t = C["i18n"]
+    faq_lines = "".join(f'- Q: {item["q"]}\n  A: {item["a"]}\n' for item in t["fa"]["faq"]["items"])
     with open(os.path.join(out, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(f'''# {SITE["name"]} — {SITE["role"]["en"]}
 
@@ -449,6 +512,8 @@ def write_seo_files(out):
 - TaskYar (تسک‌یار): Android task-management app with a smart approach for simpler, more organized daily work. No public release link yet.
 - FroshYar (فروش‌یار): sales-management app, currently in development; details and release will be introduced later.
 
+## FAQ (short factual answers)
+{faq_lines}
 ## Contact
 - Phone: {SITE["phoneDisplay"]}
 - Email: {SITE["email"]}
@@ -484,13 +549,18 @@ def main():
     checks = [
         ("no badanyar (fa)", "بدن‌یار" not in fa and "BADANYAR" not in fa.upper()),
         ("no badanyar (en)", "BadanYar" not in en),
-        ("froshyar no logo (fa)", fa.count("froshyar") == 0 or "FROSHYAR" in fa),
-        ("badan svg absent", "7.8 7.8z" not in fa),
         ("taskyar banner baked", "taskyar-banner.webp" in fa and "taskyar-banner.webp" in en),
+        ("no logo on banner (v4)", "proj-logo" not in fa and "proj-logo" not in en),
+        ("no chips on photo (v4)", "float-chip" not in fa and "float-chip" not in en),
+        ("no scroll reveal (v4)", 'class="reveal"' not in fa and 'class="reveal"' not in en
+            and "reveal(" not in fa),
+        ("faq section baked", 'id="faq"' in fa and 'id="faq"' in en and "FAQPage" in fa),
+        ("facts table baked", "facts-table" in fa and "<th scope=" in fa),
         ("json-ld present", "application/ld+json" in fa and "application/ld+json" in en),
         ("hreflang pair", fa.count('rel="alternate" hreflang') >= 3),
         ("canonical fa", f'<link rel="canonical" href="{URL}/">' in fa),
         ("canonical en", f'<link rel="canonical" href="{URL}/en/">' in en),
+        ("no violet accent (v4)", "7d8dff" not in fa and "a97dff" not in fa),
         ("no placeholder", "TODO" not in fa and "undefined" not in fa and "None" not in fa),
     ]
     for label, ok in checks:
