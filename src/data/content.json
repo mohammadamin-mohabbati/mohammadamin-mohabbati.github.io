@@ -1,0 +1,202 @@
+{
+  "site": {
+    "url": "https://mohammadamin-mohabbati.github.io",
+    "name": "Mohammad Amin Mohabbati",
+    "nameFa": "محمدامین محبتی",
+    "role": { "fa": "توسعه‌دهنده نرم‌افزار", "en": "Software Developer" },
+    "email": "mohammadaminmohabbatii@gmail.com",
+    "phoneDisplay": "0914 369 5567",
+    "phoneHref": "tel:+989143695567",
+    "telegram": { "label": "@mohammadamin_mohabbati", "url": "https://t.me/mohammadamin_mohabbati" },
+    "github": { "label": "github.com/mohammadamin-mohabbati", "url": "https://github.com/mohammadamin-mohabbati" },
+    "linkedin": { "label": "in/mohammadamin-mohabbati", "url": "https://www.linkedin.com/in/mohammadamin-mohabbati-060544456" }
+  },
+  "i18n": {
+    "fa": {
+      "htmlLang": "fa",
+      "dir": "rtl",
+      "title": "محمدامین محبتی، توسعه‌دهنده نرم‌افزار",
+      "description": "وب‌سایت شخصی محمدامین محبتی، توسعه‌دهنده نرم‌افزار؛ معرفی مهارت‌ها در پایتون، جاوااسکریپت، ری‌اکت و جنگو، پروژه‌هایی مانند تسک‌یار و فروش‌یار، و راه‌های ارتباط مستقیم.",
+      "nav": { "home": "خانه", "about": "درباره من", "skills": "مهارت‌ها", "projects": "پروژه‌ها", "faq": "پرسش‌ها", "contact": "تماس" },
+      "hero": {
+        "role": "توسعه‌دهنده نرم‌افزار",
+        "lead": "نرم‌افزار می‌سازم؛ از وب‌اپلیکیشن‌های مدرن تا ابزارهای کاربردی موبایل. علاقه‌ام جایی است که ایده‌ها با کد و هوش مصنوعی به محصولی قابل‌استفاده تبدیل می‌شوند.",
+        "ctaProjects": "مشاهده پروژه‌ها",
+        "ctaContact": "ارتباط با من"
+      },
+      "about": {
+        "kicker": "01 · درباره من",
+        "title": "من کیستم؟",
+        "p1": "من محمدامین محبتی هستم، توسعه‌دهنده نرم‌افزار. مسیرم از آموزش رشتهٔ «شبکه و نرم‌افزار» شروع شد و امروز بر ساخت محصولات نرم‌افزاری تمرکز دارم؛ از رابط‌های وب مدرن با React و Next.js تا اپلیکیشن‌های کاربردی و ابزارهای اتوماسیون با Python و Django.",
+        "p2": "در توسعهٔ پروژه‌ها از هوش مصنوعی به‌عنوان یک ابزار قدرتمند کمک می‌گیرم؛ اما تحلیل، طراحی، تصمیم‌گیری و ارزیابی نتیجه پای خودم است و هوش مصنوعی نقش شتاب‌دهندهٔ اجرا را دارد. این ترکیب باعث می‌شود ایده‌ها سریع‌تر و باکیفیت‌تر به محصول برسند.",
+        "factsTitle": "در یک نگاه",
+        "factsCaption": "جدول خلاصه‌ای از مشخصات حرفه‌ای محمدامین محبتی، توسعه‌دهنده نرم‌افزار",
+        "facts": [
+          { "label": "تمرکز فعلی", "value": "توسعه وب و محصولات موبایل" },
+          { "label": "رویکرد", "value": "توسعه به‌کمک هوش مصنوعی" },
+          { "label": "حوزه‌های مورد علاقه", "value": "نرم‌افزار، وب، هوش مصنوعی و اتوماسیون" }
+        ]
+      },
+      "skills": {
+        "kicker": "02 · مهارت‌ها",
+        "title": "فناوری‌هایی که با آن‌ها کار می‌کنم",
+        "lead": "فناوری‌ها و ابزارهایی که در مسیر توسعهٔ نرم‌افزار از آن‌ها استفاده می‌کنم یا در حال یادگیری عمیق‌ترشان هستم."
+      },
+      "projects": {
+        "kicker": "03 · پروژه‌ها",
+        "title": "پروژه‌های من",
+        "lead": "محصولاتی که ساخته‌ام یا در حال ساختنشان هستم.",
+        "featuredBadge": "پروژه شاخص",
+        "noLinkNote": "لینک انتشار این پروژه هنوز در دسترس نیست."
+      },
+      "faq": {
+        "kicker": "04 · پرسش‌های پرتکرار",
+        "title": "پرسش‌های پرتکرار",
+        "lead": "پاسخ کوتاه و مستقیم به رایج‌ترین پرسش‌ها دربارهٔ من.",
+        "items": [
+          { "q": "محمدامین محبتی کیست؟", "a": "محمدامین محبتی توسعه‌دهنده نرم‌افزار است؛ مسیر او از آموزش رشتهٔ «شبکه و نرم‌افزار» شروع شده و امروز بر ساخت محصولات وب و موبایل تمرکز دارد." },
+          { "q": "چه مهارت‌هایی دارد؟", "a": "در فرانت‌اند با HTML، CSS، JavaScript، TypeScript، React و Next.js و در بک‌اند با Python و Django کار می‌کند." },
+          { "q": "چه پروژه‌هایی دارد؟", "a": "تسک‌یار؛ اپلیکیشن اندرویدی مدیریت تسک‌ها با رویکرد هوشمند که در مایکت منتشر شده است، و فروش‌یار؛ اپلیکیشن مدیریت فروش که در مرحلهٔ توسعه است." },
+          { "q": "چطور می‌توان با او ارتباط گرفت؟", "a": "از طریق تلفن 09143695567، ایمیل mohammadaminmohabbatii@gmail.com، تلگرام @mohammadamin_mohabbati یا گیت‌هاب؛ سریع‌ترین راه، تلگرام و ایمیل است." }
+        ]
+      },
+      "contact": {
+        "kicker": "05 · تماس",
+        "title": "بیایید صحبت کنیم",
+        "lead": "برای پیشنهاد همکاری، پروژه یا هر سؤال دیگری، از راه‌های زیر در دسترس هستم.",
+        "labels": { "phone": "تلفن", "email": "ایمیل", "telegram": "تلگرام", "github": "گیت‌هاب", "linkedin": "لینکدین" },
+        "downloadResume": "دانلود نسخه PDF رزومه"
+      },
+      "footer": {
+        "line": "۱۴۰۵ محمدامین محبتی"
+      }
+    },
+    "en": {
+      "htmlLang": "en",
+      "dir": "ltr",
+      "title": "Mohammad Amin Mohabbati — Software Developer",
+      "description": "Personal website of Mohammad Amin Mohabbati, Software Developer; skills in Python, JavaScript, React and Django, projects like TaskYar and FroshYar, and direct contact channels.",
+      "nav": { "home": "Home", "about": "About Me", "skills": "Skills", "projects": "Projects", "faq": "FAQ", "contact": "Contact" },
+      "hero": {
+        "role": "Software Developer",
+        "lead": "I build software — from modern web applications to practical mobile tools. What drives me is the moment ideas turn into shipped products through code and AI.",
+        "ctaProjects": "View Projects",
+        "ctaContact": "Contact Me"
+      },
+      "about": {
+        "kicker": "01 · About Me",
+        "title": "Who I Am",
+        "p1": "I'm Mohammad Amin Mohabbati, a software developer. My path started with technical training in \"Network & Software\", and today I focus on building software products — from modern web interfaces with React and Next.js to practical applications and automation tools with Python and Django.",
+        "p2": "In my projects I use AI as a powerful accelerator; yet analysis, design, decision-making and evaluating the result are on me. This combination helps ideas become real products faster and with higher quality.",
+        "factsTitle": "At a Glance",
+        "factsCaption": "Summary table of Mohammad Amin Mohabbati's professional profile",
+        "facts": [
+          { "label": "Current focus", "value": "Web development & mobile products" },
+          { "label": "Approach", "value": "AI-assisted development" },
+          { "label": "Interests", "value": "Software, web, AI & automation" }
+        ]
+      },
+      "skills": {
+        "kicker": "02 · Skills",
+        "title": "Technologies I Work With",
+        "lead": "Technologies and tools I use on my software development path or am currently learning in depth."
+      },
+      "projects": {
+        "kicker": "03 · Projects",
+        "title": "My Projects",
+        "lead": "Products I have built or am currently building.",
+        "featuredBadge": "Featured Project",
+        "noLinkNote": "Release link for this project is not available yet."
+      },
+      "faq": {
+        "kicker": "04 · FAQ",
+        "title": "Frequently Asked Questions",
+        "lead": "Short, direct answers to the most common questions about me.",
+        "items": [
+          { "q": "Who is Mohammad Amin Mohabbati?", "a": "Mohammad Amin Mohabbati is a software developer; his path started with technical training in Network & Software and today he focuses on building web and mobile products." },
+          { "q": "What skills does he have?", "a": "On the frontend he works with HTML, CSS, JavaScript, TypeScript, React and Next.js; on the backend with Python and Django." },
+          { "q": "What projects has he built?", "a": "TaskYar, an Android task-management app with a smart approach released on Myket, and FroshYar, a sales-management app currently in development." },
+          { "q": "How can you contact him?", "a": "Via phone 09143695567, email mohammadaminmohabbatii@gmail.com, Telegram @mohammadamin_mohabbati or GitHub; Telegram and email are the quickest." }
+        ]
+      },
+      "contact": {
+        "kicker": "05 · Contact",
+        "title": "Let's Talk",
+        "lead": "For collaboration offers, projects or any other question, you can reach me through the channels below.",
+        "labels": { "phone": "Phone", "email": "Email", "telegram": "Telegram", "github": "GitHub", "linkedin": "LinkedIn" },
+        "downloadResume": "Download Resume (PDF)"
+      },
+      "footer": {
+        "line": "1405 Mohammad Amin Mohabbati"
+      }
+    }
+  },
+  "skills": {
+    "groups": [
+      {
+        "id": "web",
+        "name": { "fa": "وب و فرانت‌اند", "en": "Web & Frontend" },
+        "items": ["html5", "css3", "javascript", "typescript", "react", "nextdotjs"]
+      },
+      {
+        "id": "backend",
+        "name": { "fa": "بک‌اند و اتوماسیون", "en": "Backend & Automation" },
+        "items": ["python", "django"]
+      }
+    ],
+    "labels": {
+      "html5": "HTML5", "css3": "CSS3", "javascript": "JavaScript", "typescript": "TypeScript",
+      "react": "React", "nextdotjs": "Next.js", "python": "Python", "django": "Django"
+    },
+    "desc": {
+      "html5": { "fa": "ساختار معنایی و استاندارد صفحات وب", "en": "Semantic, standards-based page structure" },
+      "css3": { "fa": "استایل‌دهی، چیدمان Grid/Flex و انیمیشن", "en": "Styling, Grid/Flex layout and animation" },
+      "javascript": { "fa": "منطق سمت کلاینت و تعامل داینامیک (ES6+)", "en": "Client-side logic and dynamic interaction (ES6+)" },
+      "typescript": { "fa": "جاوااسکریپت تایپ‌محور برای پروژه‌های مقیاس‌پذیر", "en": "Typed JavaScript for scalable projects" },
+      "react": { "fa": "رابط‌های کامپوننت‌محور و مدیریت state", "en": "Component-driven UIs and state management" },
+      "nextdotjs": { "fa": "رندر سمت سرور، مسیریابی و بهینه‌سازی SEO", "en": "Server-side rendering, routing and SEO optimization" },
+      "python": { "fa": "اسکریپت‌نویسی، اتوماسیون و توسعه بک‌اند", "en": "Scripting, automation and backend development" },
+      "django": { "fa": "فریم‌ورک وب پایتون؛ ORM، پنل مدیریت و API", "en": "Python web framework; ORM, admin panel and API" }
+    }
+  },
+  "projects": [
+    {
+      "id": "taskyar",
+      "featured": true,
+      "statusKind": "done",
+      "status": { "fa": "منتشرشده · قابل دانلود از مایکت", "en": "Released · Available on Myket" },
+      "link": {
+        "label": { "fa": "دریافت از مایکت", "en": "Get it on Myket" },
+        "url": "https://myket.ir/app/com.htmltoapk.taskyar"
+      },
+      "logo": "assets/taskyar-logo.webp",
+      "banner": "assets/taskyar-banner.webp",
+      "bannerSmall": "assets/taskyar-banner-640.webp",
+      "name": { "fa": "تسک‌یار", "en": "TaskYar" },
+      "latin": "TASKYAR",
+      "desc": {
+        "fa": "اپلیکیشن اندرویدی مدیریت تسک‌ها با رویکرد هوشمند؛ ساخته‌شده برای اینکه کارهای روزانه ساده‌تر، منظم‌تر و سریع‌تر مدیریت شوند. نسخهٔ اندروید آن در مایکت منتشر شده است.",
+        "en": "An Android task-management app with a smart approach — built to make daily work simpler, more organized and faster to manage. Its Android version is released on Myket."
+      },
+      "badges": [
+        { "fa": "اندروید", "en": "Android" },
+        { "fa": "مدیریت تسک", "en": "Task Management" }
+      ]
+    },
+    {
+      "id": "froshyar",
+      "featured": false,
+      "statusKind": "dev",
+      "status": { "fa": "در حال توسعه", "en": "In development" },
+      "logo": null,
+      "banner": null,
+      "name": { "fa": "فروش‌یار", "en": "FroshYar" },
+      "latin": "FROSHYAR",
+      "desc": {
+        "fa": "اپلیکیشنی در حوزهٔ مدیریت فروش که هم‌اکنون در مرحلهٔ توسعه است؛ جزئیات و نسخهٔ نهایی آن در آینده معرفی می‌شود.",
+        "en": "A sales-management app currently in development; its details and final release will be introduced in the future."
+      },
+      "badges": []
+    }
+  ]
+}
