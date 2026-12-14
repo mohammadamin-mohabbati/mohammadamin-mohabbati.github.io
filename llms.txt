@@ -15,7 +15,7 @@
 - Backend & Automation: Python, Django
 
 ## Projects
-- TaskYar (تسک‌یار): Android task-management app with a smart approach for simpler, more organized daily work. No public release link yet.
+- TaskYar (تسک‌یار): Android task-management app with a smart approach for simpler, more organized daily work. Released on Myket — https://myket.ir/app/com.htmltoapk.taskyar
 - FroshYar (فروش‌یار): sales-management app, currently in development; details and release will be introduced later.
 
 ## FAQ (short factual answers)

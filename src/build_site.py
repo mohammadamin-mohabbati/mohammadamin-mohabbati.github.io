@@ -479,7 +479,7 @@ Sitemap: {URL}/sitemap.xml
 - Backend & Automation: Python, Django
 
 ## Projects
-- TaskYar (تسک‌یار): Android task-management app with a smart approach for simpler, more organized daily work. No public release link yet.
+- TaskYar (تسک‌یار): Android task-management app with a smart approach for simpler, more organized daily work. Released on Myket — https://myket.ir/app/com.htmltoapk.taskyar
 - FroshYar (فروش‌یار): sales-management app, currently in development; details and release will be introduced later.
 
 ## FAQ (short factual answers)
@@ -516,9 +516,12 @@ def main():
     # -------- validation --------
     fa = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
     en = open(os.path.join(OUT, "en", "index.html"), encoding="utf-8").read()
+    llms = open(os.path.join(OUT, "llms.txt"), encoding="utf-8").read()
     checks = [
         ("no badanyar (fa)", "بدن‌یار" not in fa and "BADANYAR" not in fa.upper()),
         ("no badanyar (en)", "BadanYar" not in en),
+        ("llms release consistency (v4.7)", "No public release link yet" not in llms
+            and "Released on Myket" in llms and "myket.ir/app/com.htmltoapk.taskyar" in llms),
         ("taskyar banner baked", "taskyar-banner.webp" in fa and "taskyar-banner.webp" in en),
         ("no logo on banner (v4)", "proj-logo" not in fa and "proj-logo" not in en),
         ("no chips on photo (v4)", "float-chip" not in fa and "float-chip" not in en),
