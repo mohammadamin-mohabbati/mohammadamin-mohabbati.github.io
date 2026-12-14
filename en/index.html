@@ -7,6 +7,7 @@
 <meta name="description" content="Personal website of Mohammad Amin Mohabbati, Software Developer; skills (Python, JavaScript, React, Django and more), real projects like TaskYar and FroshYar, and direct contact channels.">
 <meta name="author" content="Mohammad Amin Mohabbati">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="preload" href="../assets/fonts/Vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://mohammadamin-mohabbati.github.io/en/">
 <link rel="alternate" hreflang="fa" href="https://mohammadamin-mohabbati.github.io/">
 <link rel="alternate" hreflang="en" href="https://mohammadamin-mohabbati.github.io/en/">
@@ -107,12 +108,12 @@ html[data-theme="light"] {
   --border-strong: rgba(32, 48, 56, .22);
   --text: #1c252d;
   --muted: #5b6873;
-  --accent: #0e8a76;
+  --accent: #0c7565;
   --accent-2: #b26a12;
   --accent-ink: #ffffff;
   --accent-soft: rgba(14, 138, 118, .1);
-  --ok: #0e9f6e;
-  --warn: #b45309;
+  --ok: #07654a;
+  --warn: #94450a;
   --shadow-md: 0 18px 40px -18px rgba(60, 66, 55, .28);
   --shadow-lg: 0 36px 70px -26px rgba(60, 66, 55, .3);
   --glow-1: rgba(14, 138, 118, .12);
@@ -176,7 +177,7 @@ body {
 /* ---------- header ---------- */
 .site-header {
   position: fixed; top: 0; inset-inline: 0; z-index: 100;
-  transition: background .4s var(--ease), box-shadow .4s var(--ease), border-color .4s;
+  transition: background .4s var(--ease), border-color .4s;
   border-bottom: 1px solid transparent;
 }
 .site-header.scrolled {
@@ -279,7 +280,7 @@ html[data-theme="dark"] .hero .role {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: var(--tap); padding: 13px 30px; border-radius: 15px; font-weight: 800; font-size: .98rem;
   text-decoration: none; cursor: pointer; border: 1px solid transparent;
-  transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .3s, border-color .3s, color .3s;
+  transition: transform .35s var(--ease), background .3s, border-color .3s, color .3s;
 }
 .btn svg { width: 18px; height: 18px; }
 .btn-primary {
@@ -288,6 +289,8 @@ html[data-theme="dark"] .hero .role {
   box-shadow: 0 16px 34px -12px var(--glow-1), inset 0 1px 0 rgba(255,255,255,.3);
 }
 .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 22px 44px -12px var(--glow-1); }
+.btn-sm { padding: 11px 22px; font-size: .92rem; width: auto; display: inline-flex; }
+.proj-cta { margin-top: 18px; }
 .btn-primary:active { transform: translateY(-.5px) scale(.99); }
 .btn-ghost {
   color: var(--text); border-color: var(--border-strong);
@@ -319,7 +322,7 @@ html[data-theme="dark"] .hero .role {
   border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: var(--inset-hi), var(--shadow-md);
   position: relative; overflow: hidden; min-width: 0;
-  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .3s, background .45s;
+  transition: transform .4s var(--ease), border-color .3s, background .45s;
 }
 .card.is-link:hover { transform: translateY(-3px); box-shadow: var(--inset-hi), var(--shadow-lg); border-color: var(--border-strong); }
 .card.is-link:active { transform: translateY(-1px); }
@@ -489,7 +492,7 @@ html[data-theme="dark"] .icon-javascript { --brand: #f0db4f; }
   .aurora { animation: none; }
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://mohammadamin-mohabbati.github.io/#profile","mainEntity":{"@id":"https://mohammadamin-mohabbati.github.io/#person"},"inLanguage":"en","isFamilyFriendly":true},{"@type":"Person","@id":"https://mohammadamin-mohabbati.github.io/#person","name":"Mohammad Amin Mohabbati","alternateName":"محمدامین محبتی","url":"https://mohammadamin-mohabbati.github.io/en/","image":"https://mohammadamin-mohabbati.github.io/assets/og-image.jpg","jobTitle":"Software Developer","description":"Software Developer focused on web and mobile products; works with Python, JavaScript/TypeScript, React, Next.js and Django.","email":"mailto:mohammadaminmohabbatii@gmail.com","telephone":"+989143695567","knowsLanguage":["Persian (fa)","English (en)"],"knowsAbout":["Software Development","Web Development","Python","JavaScript","TypeScript","React","Next.js","Django","HTML","CSS","Artificial Intelligence","Automation"],"sameAs":["https://github.com/mohammadamin-mohabbati","https://instagram.com/mr_.mohabbati","https://t.me/mohammadamin_mohabbati"]},{"@type":"WebSite","@id":"https://mohammadamin-mohabbati.github.io/#website","url":"https://mohammadamin-mohabbati.github.io/","name":"Mohammad Amin Mohabbati Portfolio","inLanguage":"en","publisher":{"@id":"https://mohammadamin-mohabbati.github.io/#person"}},{"@type":"MobileApplication","@id":"https://mohammadamin-mohabbati.github.io/#taskyar","name":"TaskYar (تسک‌یار)","applicationCategory":"MobileApplication","operatingSystem":"Android","author":{"@id":"https://mohammadamin-mohabbati.github.io/#person"}},{"@type":"FAQPage","@id":"https://mohammadamin-mohabbati.github.io/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Who is Mohammad Amin Mohabbati?","acceptedAnswer":{"@type":"Answer","text":"Mohammad Amin Mohabbati is a software developer; his path started with technical training in Network & Software and today he focuses on building web and mobile products."}},{"@type":"Question","name":"What skills does he have?","acceptedAnswer":{"@type":"Answer","text":"On the frontend he works with HTML, CSS, JavaScript, TypeScript, React and Next.js; on the backend with Python and Django."}},{"@type":"Question","name":"What projects has he built?","acceptedAnswer":{"@type":"Answer","text":"TaskYar, an Android task-management app with a smart approach, and FroshYar, a sales-management app currently in development."}},{"@type":"Question","name":"How can you contact him?","acceptedAnswer":{"@type":"Answer","text":"Via phone 09143695567, email mohammadaminmohabbatii@gmail.com, Telegram @mohammadamin_mohabbati or GitHub; Telegram and email are the quickest."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://mohammadamin-mohabbati.github.io/#profile","mainEntity":{"@id":"https://mohammadamin-mohabbati.github.io/#person"},"inLanguage":"en","isFamilyFriendly":true},{"@type":"Person","@id":"https://mohammadamin-mohabbati.github.io/#person","name":"Mohammad Amin Mohabbati","alternateName":"محمدامین محبتی","url":"https://mohammadamin-mohabbati.github.io/en/","image":"https://mohammadamin-mohabbati.github.io/assets/og-image.jpg","jobTitle":"Software Developer","description":"Software Developer focused on web and mobile products; works with Python, JavaScript/TypeScript, React, Next.js and Django.","email":"mailto:mohammadaminmohabbatii@gmail.com","telephone":"+989143695567","knowsLanguage":["Persian (fa)","English (en)"],"knowsAbout":["Software Development","Web Development","Python","JavaScript","TypeScript","React","Next.js","Django","HTML","CSS","Artificial Intelligence","Automation"],"sameAs":["https://github.com/mohammadamin-mohabbati","https://instagram.com/mr_.mohabbati","https://t.me/mohammadamin_mohabbati"]},{"@type":"WebSite","@id":"https://mohammadamin-mohabbati.github.io/#website","url":"https://mohammadamin-mohabbati.github.io/","name":"Mohammad Amin Mohabbati Portfolio","inLanguage":"en","publisher":{"@id":"https://mohammadamin-mohabbati.github.io/#person"}},{"@type":"MobileApplication","@id":"https://mohammadamin-mohabbati.github.io/#taskyar","name":"TaskYar (تسک‌یار)","applicationCategory":"MobileApplication","operatingSystem":"Android","url":"https://myket.ir/app/com.htmltoapk.taskyar","author":{"@id":"https://mohammadamin-mohabbati.github.io/#person"}},{"@type":"FAQPage","@id":"https://mohammadamin-mohabbati.github.io/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Who is Mohammad Amin Mohabbati?","acceptedAnswer":{"@type":"Answer","text":"Mohammad Amin Mohabbati is a software developer; his path started with technical training in Network & Software and today he focuses on building web and mobile products."}},{"@type":"Question","name":"What skills does he have?","acceptedAnswer":{"@type":"Answer","text":"On the frontend he works with HTML, CSS, JavaScript, TypeScript, React and Next.js; on the backend with Python and Django."}},{"@type":"Question","name":"What projects has he built?","acceptedAnswer":{"@type":"Answer","text":"TaskYar, an Android task-management app with a smart approach released on Myket, and FroshYar, a sales-management app currently in development."}},{"@type":"Question","name":"How can you contact him?","acceptedAnswer":{"@type":"Answer","text":"Via phone 09143695567, email mohammadaminmohabbatii@gmail.com, Telegram @mohammadamin_mohabbati or GitHub; Telegram and email are the quickest."}}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -584,11 +587,11 @@ html[data-theme="dark"] .icon-javascript { --brand: #f0db4f; }
     </div>
   </div>
   <div class="proj-body">
-    <div class="proj-topline"><span class="badge featured">Featured Project</span><span class="badge done"><span class="b-dot"></span>Completed · Release soon</span><span class="badge">Android</span><span class="badge">Task Management</span></div>
+    <div class="proj-topline"><span class="badge featured">Featured Project</span><span class="badge done"><span class="b-dot"></span>Released · Available on Myket</span><span class="badge">Android</span><span class="badge">Task Management</span></div>
     <h3 class="proj-name"><img class="p-logo" src="../assets/taskyar-logo.webp" alt="" width="44" height="44" loading="lazy" decoding="async">TaskYar</h3>
     <div class="proj-latin">TASKYAR</div>
-    <p class="proj-desc">An Android task-management app with a smart approach — built to make daily work simpler, more organized and faster to manage.</p>
-    <div class="proj-tags"><span class="chip">Android</span><span class="chip">Task Management</span></div>
+    <p class="proj-desc">An Android task-management app with a smart approach — built to make daily work simpler, more organized and faster to manage. Its Android version is released on Myket.</p>
+    <div class="proj-tags"><span class="chip">Android</span><span class="chip">Task Management</span></div><div class="proj-cta"><a class="btn btn-primary btn-sm" href="https://myket.ir/app/com.htmltoapk.taskyar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Get it on Myket</a></div>
   </div>
 </article>
 <article class="card proj-simple">
@@ -610,7 +613,7 @@ html[data-theme="dark"] .icon-javascript { --brand: #f0db4f; }
       <h2 class="h2">Frequently Asked Questions</h2>
       <p class="lead">Short, direct answers to the most common questions about me.</p>
     </div>
-    <div class="faq-list"><div class="card faq-item"><h3>Who is Mohammad Amin Mohabbati?</h3><p>Mohammad Amin Mohabbati is a software developer; his path started with technical training in Network & Software and today he focuses on building web and mobile products.</p></div><div class="card faq-item"><h3>What skills does he have?</h3><p>On the frontend he works with HTML, CSS, JavaScript, TypeScript, React and Next.js; on the backend with Python and Django.</p></div><div class="card faq-item"><h3>What projects has he built?</h3><p>TaskYar, an Android task-management app with a smart approach, and FroshYar, a sales-management app currently in development.</p></div><div class="card faq-item"><h3>How can you contact him?</h3><p>Via phone 09143695567, email mohammadaminmohabbatii@gmail.com, Telegram @mohammadamin_mohabbati or GitHub; Telegram and email are the quickest.</p></div></div>
+    <div class="faq-list"><div class="card faq-item"><h3>Who is Mohammad Amin Mohabbati?</h3><p>Mohammad Amin Mohabbati is a software developer; his path started with technical training in Network & Software and today he focuses on building web and mobile products.</p></div><div class="card faq-item"><h3>What skills does he have?</h3><p>On the frontend he works with HTML, CSS, JavaScript, TypeScript, React and Next.js; on the backend with Python and Django.</p></div><div class="card faq-item"><h3>What projects has he built?</h3><p>TaskYar, an Android task-management app with a smart approach released on Myket, and FroshYar, a sales-management app currently in development.</p></div><div class="card faq-item"><h3>How can you contact him?</h3><p>Via phone 09143695567, email mohammadaminmohabbatii@gmail.com, Telegram @mohammadamin_mohabbati or GitHub; Telegram and email are the quickest.</p></div></div>
   </div>
 </section>
 
