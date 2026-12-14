@@ -6,7 +6,7 @@
 ## Identity
 - Name: Mohammad Amin Mohabbati / محمدامین محبتی
 - Role: Software Developer / توسعه‌دهنده نرم‌افزار
-- Education: Technical trainee, Network & Software
+- Resume (PDF): https://mohammadamin-mohabbati.github.io/assets/resume.pdf
 - Approach: builds software products; uses AI as a development accelerator while keeping analysis, design and decisions on his own side.
 
 ## Skills
