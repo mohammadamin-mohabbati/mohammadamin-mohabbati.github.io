@@ -445,15 +445,17 @@ html[data-theme="dark"] .icon-javascript { --brand: #f0db4f; }
 /* ---------- project image lightbox ---------- */
 .proj-banner[data-lightbox] { cursor: zoom-in; }
 .proj-banner[data-lightbox]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.brand-avatar { display: inline-flex; cursor: zoom-in; }
 .lightbox {
   position: fixed; inset: 0; z-index: 9999;
   display: flex; align-items: center; justify-content: center;
   background: rgba(4, 8, 12, .88);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   padding: clamp(16px, 4vw, 32px);
-  opacity: 0; transition: opacity .25s var(--ease);
+  opacity: 0; pointer-events: none; transition: opacity .25s var(--ease);
 }
-.lightbox.show { opacity: 1; }
+.lightbox.show { opacity: 1; pointer-events: auto; }
+.lightbox[hidden] { display: none; }
 .lightbox img {
   max-width: min(96vw, 1280px); max-height: 86vh;
   width: auto; height: auto; border-radius: 14px;

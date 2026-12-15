@@ -90,7 +90,8 @@
       box.hidden = false;
       box.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
-      requestAnimationFrame(function () { box.classList.add("show"); });
+      void box.offsetWidth; /* force reflow: transition runs from display:none, .show applies instantly (no rAF dependency) */
+      box.classList.add("show");
     };
     var lbClose = function () {
       box.classList.remove("show");

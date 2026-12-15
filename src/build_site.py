@@ -275,7 +275,7 @@ def render_page(lang):
 <header id="siteHeader" class="site-header">
   <div class="header-inner">
     <a class="brand" href="#home">
-      <img src="{rel}assets/avatar.webp" alt="" width="38" height="38" fetchpriority="high">
+      <span class="brand-avatar" data-lightbox="{rel}assets/avatar.webp" role="button" tabindex="0" aria-label="{"بزرگ‌نمایی عکس پروفایل" if lang == "fa" else "Enlarge profile photo"}"><img src="{rel}assets/avatar.webp" alt="" width="38" height="38" fetchpriority="high"></span>
       <span class="brand-name">{brand_name}</span>
     </a>
     <nav class="main-nav" aria-label="{"ناوبری اصلی" if lang == "fa" else "Main navigation"}">{nav_html}</nav>
@@ -526,6 +526,9 @@ def main():
     checks = [
         ("no badanyar (fa)", "بدن‌یار" not in fa and "BADANYAR" not in fa.upper()),
         ("no badanyar (en)", "BadanYar" not in en),
+        ("hidden overlay guard (v4.8)", ".lightbox[hidden]" in fa and ".lightbox[hidden]" in en
+            and "pointer-events: none" in fa and "pointer-events: none" in en
+            and "brand-avatar" in fa and "brand-avatar" in en),
         ("project lightbox (v4.7.2)", 'data-lightbox' in fa and 'data-lightbox' in en
             and 'id="lightbox"' in fa and 'id="lightbox"' in en
             and "zoom-in" in fa and "zoom-in" in en),

@@ -496,15 +496,17 @@ html[data-theme="dark"] .icon-javascript { --brand: #f0db4f; }
 /* ---------- project image lightbox ---------- */
 .proj-banner[data-lightbox] { cursor: zoom-in; }
 .proj-banner[data-lightbox]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.brand-avatar { display: inline-flex; cursor: zoom-in; }
 .lightbox {
   position: fixed; inset: 0; z-index: 9999;
   display: flex; align-items: center; justify-content: center;
   background: rgba(4, 8, 12, .88);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   padding: clamp(16px, 4vw, 32px);
-  opacity: 0; transition: opacity .25s var(--ease);
+  opacity: 0; pointer-events: none; transition: opacity .25s var(--ease);
 }
-.lightbox.show { opacity: 1; }
+.lightbox.show { opacity: 1; pointer-events: auto; }
+.lightbox[hidden] { display: none; }
 .lightbox img {
   max-width: min(96vw, 1280px); max-height: 86vh;
   width: auto; height: auto; border-radius: 14px;
@@ -529,7 +531,7 @@ html[data-theme="dark"] .icon-javascript { --brand: #f0db4f; }
 <header id="siteHeader" class="site-header">
   <div class="header-inner">
     <a class="brand" href="#home">
-      <img src="assets/avatar.webp" alt="" width="38" height="38" fetchpriority="high">
+      <span class="brand-avatar" data-lightbox="assets/avatar.webp" role="button" tabindex="0" aria-label="بزرگ‌نمایی عکس پروفایل"><img src="assets/avatar.webp" alt="" width="38" height="38" fetchpriority="high"></span>
       <span class="brand-name">محمدامین <span class="b-fam">محبتی</span></span>
     </a>
     <nav class="main-nav" aria-label="ناوبری اصلی"><a href="#home">خانه</a><a href="#about">درباره من</a><a href="#skills">مهارت‌ها</a><a href="#projects">پروژه‌ها</a><a href="#faq">پرسش‌ها</a><a href="#contact">تماس</a></nav>
@@ -765,7 +767,8 @@ html[data-theme="dark"] .icon-javascript { --brand: #f0db4f; }
       box.hidden = false;
       box.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
-      requestAnimationFrame(function () { box.classList.add("show"); });
+      void box.offsetWidth; /* force reflow: transition runs from display:none, .show applies instantly (no rAF dependency) */
+      box.classList.add("show");
     };
     var lbClose = function () {
       box.classList.remove("show");
