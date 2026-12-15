@@ -7,7 +7,7 @@
 - Name: Mohammad Amin Mohabbati / محمدامین محبتی
 - Role: Software Developer / توسعه‌دهنده نرم‌افزار
 - Resume (PDF): https://mmohabbati.ir/assets/resume.pdf
-- TaskYar app: released on Myket — https://myket.ir/app/com.htmltoapk.taskyar
+- TaskYar app: released on Myket — https://myket.ir/app/com.mohabbati.taskyar
 - Approach: builds software products; uses AI as a development accelerator while keeping analysis, design and decisions on his own side.
 
 ## Skills
@@ -15,7 +15,7 @@
 - Backend & Automation: Python, Django
 
 ## Projects
-- TaskYar (تسک‌یار): Android task-management app with a smart approach for simpler, more organized daily work. Released on Myket — https://myket.ir/app/com.htmltoapk.taskyar
+- TaskYar (تسک‌یار): Android task-management app with a smart approach for simpler, more organized daily work. Released on Myket — https://myket.ir/app/com.mohabbati.taskyar
 - FroshYar (فروش‌یار): sales-management app, currently in development; details and release will be introduced later.
 
 ## FAQ (short factual answers)

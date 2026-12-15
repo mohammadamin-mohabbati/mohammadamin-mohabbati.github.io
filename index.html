@@ -492,8 +492,36 @@ html[data-theme="dark"] .icon-javascript { --brand: #f0db4f; }
   .hero .ent { opacity: 1; }
   .aurora { animation: none; }
 }
+
+/* ---------- project image lightbox ---------- */
+.proj-banner[data-lightbox] { cursor: zoom-in; }
+.proj-banner[data-lightbox]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(4, 8, 12, .88);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  padding: clamp(16px, 4vw, 32px);
+  opacity: 0; transition: opacity .25s var(--ease);
+}
+.lightbox.show { opacity: 1; }
+.lightbox img {
+  max-width: min(96vw, 1280px); max-height: 86vh;
+  width: auto; height: auto; border-radius: 14px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+}
+.lightbox .lb-close {
+  position: absolute; top: 14px; inset-inline-end: 14px;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .25);
+  background: rgba(255, 255, 255, .08); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .2s var(--ease);
+}
+.lightbox .lb-close:hover { background: rgba(255, 255, 255, .2); }
+.lightbox .lb-close svg { width: 20px; height: 20px; }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://mmohabbati.ir/#profile","mainEntity":{"@id":"https://mmohabbati.ir/#person"},"inLanguage":"fa","isFamilyFriendly":true},{"@type":"Person","@id":"https://mmohabbati.ir/#person","name":"Mohammad Amin Mohabbati","alternateName":"محمدامین محبتی","url":"https://mmohabbati.ir/","image":"https://mmohabbati.ir/assets/og-image.jpg","jobTitle":"Software Developer","description":"Software Developer focused on web and mobile products; works with Python, JavaScript/TypeScript, React, Next.js and Django.","email":"mailto:mohammadaminmohabbatii@gmail.com","telephone":"+989143695567","knowsLanguage":["Persian (fa)","English (en)"],"knowsAbout":["Software Development","Web Development","Python","JavaScript","TypeScript","React","Next.js","Django","HTML","CSS","Artificial Intelligence","Automation"],"sameAs":["https://github.com/mohammadamin-mohabbati","https://www.linkedin.com/in/mohammadamin-mohabbati-060544456","https://t.me/mohammadamin_mohabbati"]},{"@type":"WebSite","@id":"https://mmohabbati.ir/#website","url":"https://mmohabbati.ir/","name":"وب‌سایت شخصی محمدامین محبتی","inLanguage":"fa","publisher":{"@id":"https://mmohabbati.ir/#person"}},{"@type":"MobileApplication","@id":"https://mmohabbati.ir/#taskyar","name":"TaskYar (تسک‌یار)","applicationCategory":"MobileApplication","operatingSystem":"Android","url":"https://myket.ir/app/com.htmltoapk.taskyar","author":{"@id":"https://mmohabbati.ir/#person"}},{"@type":"FAQPage","@id":"https://mmohabbati.ir/#faq","inLanguage":"fa","mainEntity":[{"@type":"Question","name":"محمدامین محبتی کیست؟","acceptedAnswer":{"@type":"Answer","text":"محمدامین محبتی توسعه‌دهنده نرم‌افزار است؛ مسیر او از آموزش رشتهٔ «شبکه و نرم‌افزار» شروع شده و امروز بر ساخت محصولات وب و موبایل تمرکز دارد."}},{"@type":"Question","name":"چه مهارت‌هایی دارد؟","acceptedAnswer":{"@type":"Answer","text":"در فرانت‌اند با HTML، CSS، JavaScript، TypeScript، React و Next.js و در بک‌اند با Python و Django کار می‌کند."}},{"@type":"Question","name":"چه پروژه‌هایی دارد؟","acceptedAnswer":{"@type":"Answer","text":"تسک‌یار؛ اپلیکیشن اندرویدی مدیریت تسک‌ها با رویکرد هوشمند که در مایکت منتشر شده است، و فروش‌یار؛ اپلیکیشن مدیریت فروش که در مرحلهٔ توسعه است."}},{"@type":"Question","name":"چطور می‌توان با او ارتباط گرفت؟","acceptedAnswer":{"@type":"Answer","text":"از طریق تلفن 09143695567، ایمیل mohammadaminmohabbatii@gmail.com، تلگرام @mohammadamin_mohabbati یا گیت‌هاب؛ سریع‌ترین راه، تلگرام و ایمیل است."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://mmohabbati.ir/#profile","mainEntity":{"@id":"https://mmohabbati.ir/#person"},"inLanguage":"fa","isFamilyFriendly":true},{"@type":"Person","@id":"https://mmohabbati.ir/#person","name":"Mohammad Amin Mohabbati","alternateName":"محمدامین محبتی","url":"https://mmohabbati.ir/","image":"https://mmohabbati.ir/assets/og-image.jpg","jobTitle":"Software Developer","description":"Software Developer focused on web and mobile products; works with Python, JavaScript/TypeScript, React, Next.js and Django.","email":"mailto:mohammadaminmohabbatii@gmail.com","telephone":"+989143695567","knowsLanguage":["Persian (fa)","English (en)"],"knowsAbout":["Software Development","Web Development","Python","JavaScript","TypeScript","React","Next.js","Django","HTML","CSS","Artificial Intelligence","Automation"],"sameAs":["https://github.com/mohammadamin-mohabbati","https://www.linkedin.com/in/mohammadamin-mohabbati-060544456","https://t.me/mohammadamin_mohabbati"]},{"@type":"WebSite","@id":"https://mmohabbati.ir/#website","url":"https://mmohabbati.ir/","name":"وب‌سایت شخصی محمدامین محبتی","inLanguage":"fa","publisher":{"@id":"https://mmohabbati.ir/#person"}},{"@type":"MobileApplication","@id":"https://mmohabbati.ir/#taskyar","name":"TaskYar (تسک‌یار)","applicationCategory":"MobileApplication","operatingSystem":"Android","url":"https://myket.ir/app/com.mohabbati.taskyar","author":{"@id":"https://mmohabbati.ir/#person"}},{"@type":"FAQPage","@id":"https://mmohabbati.ir/#faq","inLanguage":"fa","mainEntity":[{"@type":"Question","name":"محمدامین محبتی کیست؟","acceptedAnswer":{"@type":"Answer","text":"محمدامین محبتی توسعه‌دهنده نرم‌افزار است؛ مسیر او از آموزش رشتهٔ «شبکه و نرم‌افزار» شروع شده و امروز بر ساخت محصولات وب و موبایل تمرکز دارد."}},{"@type":"Question","name":"چه مهارت‌هایی دارد؟","acceptedAnswer":{"@type":"Answer","text":"در فرانت‌اند با HTML، CSS، JavaScript، TypeScript، React و Next.js و در بک‌اند با Python و Django کار می‌کند."}},{"@type":"Question","name":"چه پروژه‌هایی دارد؟","acceptedAnswer":{"@type":"Answer","text":"تسک‌یار؛ اپلیکیشن اندرویدی مدیریت تسک‌ها با رویکرد هوشمند که در مایکت منتشر شده است، و فروش‌یار؛ اپلیکیشن مدیریت فروش که در مرحلهٔ توسعه است."}},{"@type":"Question","name":"چطور می‌توان با او ارتباط گرفت؟","acceptedAnswer":{"@type":"Answer","text":"از طریق تلفن 09143695567، ایمیل mohammadaminmohabbatii@gmail.com، تلگرام @mohammadamin_mohabbati یا گیت‌هاب؛ سریع‌ترین راه، تلگرام و ایمیل است."}}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">پرش به محتوا</a>
@@ -581,7 +609,7 @@ html[data-theme="dark"] .icon-javascript { --brand: #f0db4f; }
     <div class="projects-wrap">
 <article class="card proj-featured">
   <div class="proj-visual">
-    <div class="proj-banner">
+    <div class="proj-banner" data-lightbox="assets/taskyar-banner.webp" role="button" tabindex="0" aria-label="بزرگ‌نمایی تصویر پروژه">
       <img src="assets/taskyar-banner.webp" srcset="assets/taskyar-banner-640.webp 640w, assets/taskyar-banner-960.webp 960w, assets/taskyar-banner.webp 1280w"
            sizes="(max-width: 980px) 92vw, 540px" alt="تسک‌یار — TASKYAR"
            width="1280" height="720" loading="lazy" decoding="async">
@@ -592,7 +620,7 @@ html[data-theme="dark"] .icon-javascript { --brand: #f0db4f; }
     <h3 class="proj-name"><img class="p-logo" src="assets/taskyar-logo.webp" alt="" width="44" height="44" loading="lazy" decoding="async">تسک‌یار</h3>
     <div class="proj-latin">TASKYAR</div>
     <p class="proj-desc">اپلیکیشن اندرویدی مدیریت تسک‌ها با رویکرد هوشمند؛ ساخته‌شده برای اینکه کارهای روزانه ساده‌تر، منظم‌تر و سریع‌تر مدیریت شوند. نسخهٔ اندروید آن در مایکت منتشر شده است.</p>
-    <div class="proj-tags"><span class="chip">اندروید</span><span class="chip">مدیریت تسک</span></div><div class="proj-cta"><a class="btn btn-primary btn-sm" href="https://myket.ir/app/com.htmltoapk.taskyar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>دریافت از مایکت</a></div>
+    <div class="proj-tags"><span class="chip">اندروید</span><span class="chip">مدیریت تسک</span></div><div class="proj-cta"><a class="btn btn-primary btn-sm" href="https://myket.ir/app/com.mohabbati.taskyar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>دریافت از مایکت</a></div>
   </div>
 </article>
 <article class="card proj-simple">
@@ -639,6 +667,11 @@ html[data-theme="dark"] .icon-javascript { --brand: #f0db4f; }
 <footer class="site-footer">
   <div class="container footer-minimal"><span>۱۴۰۵ محمدامین محبتی</span></div>
 </footer>
+
+<div id="lightbox" class="lightbox" hidden aria-hidden="true">
+  <button class="lb-close" type="button" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg></button>
+  <img alt="">
+</div>
 
 <script>/* Portfolio v4 — interactions (vanilla, lightweight)
    Motion model per design-taste-frontend / product-motion-design:
@@ -721,6 +754,46 @@ html[data-theme="dark"] .icon-javascript { --brand: #f0db4f; }
       if (h) a.setAttribute("href", a.getAttribute("data-target") + h);
     });
   });
+
+  /* ---------- project image lightbox ---------- */
+  var box = document.getElementById("lightbox");
+  if (box) {
+    var lbImg = box.querySelector("img");
+    var lbOpen = function (src, alt) {
+      lbImg.src = src;
+      lbImg.alt = alt || "";
+      box.hidden = false;
+      box.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(function () { box.classList.add("show"); });
+    };
+    var lbClose = function () {
+      box.classList.remove("show");
+      document.body.style.overflow = "";
+      window.setTimeout(function () {
+        box.hidden = true;
+        box.setAttribute("aria-hidden", "true");
+        lbImg.src = "";
+      }, 260);
+    };
+    document.querySelectorAll("[data-lightbox]").forEach(function (el) {
+      var act = function (e) {
+        e.preventDefault();
+        var im = el.querySelector("img");
+        lbOpen(el.getAttribute("data-lightbox"), im ? im.alt : "");
+      };
+      el.addEventListener("click", act);
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") act(e);
+      });
+    });
+    box.addEventListener("click", function (e) {
+      if (e.target === box || e.target.closest(".lb-close")) lbClose();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !box.hidden) lbClose();
+    });
+  }
 })();
 </script>
 </body>

@@ -47,6 +47,7 @@ CUSTOM = {
     "sun": stroke_icon(['circle cx="12" cy="12" r="4"', 'path d="M12 2v2"', 'path d="M12 20v2"', 'path d="m4.93 4.93 1.41 1.41"', 'path d="m17.66 17.66 1.41 1.41"', 'path d="M2 12h2"', 'path d="M20 12h2"', 'path d="m6.34 17.66-1.41 1.41"', 'path d="m19.07 4.93-1.41 1.41"']),
     "moon": stroke_icon(['path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"']),
     "menu": stroke_icon(['line x1="4" y1="6" x2="20" y2="6"', 'line x1="4" y1="12" x2="20" y2="12"', 'line x1="4" y1="18" x2="20" y2="18"']),
+    "x": stroke_icon(['line x1="5" y1="5" x2="19" y2="19"', 'line x1="19" y1="5" x2="5" y2="19"']),
     "cap": stroke_icon(['path d="M22 10 12 5 2 10l10 5 10-5z"', 'path d="M6 12.5V17c0 1.66 2.69 3 6 3s6-1.34 6-3v-4.5"', 'path d="M22 10v6"']),
     "info": stroke_icon(['circle cx="12" cy="12" r="9"', 'line x1="12" y1="16" x2="12" y2="11"', 'line x1="12" y1="8" x2="12.01" y2="8"']),
     "spark": stroke_icon(['path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"', 'path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"']),
@@ -105,7 +106,7 @@ def json_ld(lang):
          "name": "TaskYar (تسک‌یار)",
          "applicationCategory": "MobileApplication",
          "operatingSystem": "Android",
-         "url": "https://myket.ir/app/com.htmltoapk.taskyar",
+         "url": "https://myket.ir/app/com.mohabbati.taskyar",
          "author": {"@id": f"{URL}/#person"}},
         {"@type": "FAQPage", "@id": f"{URL}/#faq",
          "inLanguage": lang,
@@ -172,7 +173,7 @@ def render_page(lang):
             projs_html += f'''
 <article class="card proj-featured">
   <div class="proj-visual">
-    <div class="proj-banner">
+    <div class="proj-banner" data-lightbox="{rel}{p["banner"]}" role="button" tabindex="0" aria-label="{"بزرگ‌نمایی تصویر پروژه" if lang == "fa" else "Enlarge project image"}">
       <img src="{rel}{p["banner"]}" srcset="{rel}{p["bannerSmall"]} 640w, {rel}assets/taskyar-banner-960.webp 960w, {rel}{p["banner"]} 1280w"
            sizes="(max-width: 980px) 92vw, 540px" alt="{p["name"][lang]} — {p["latin"]}"
            width="1280" height="720" loading="lazy" decoding="async">
@@ -389,6 +390,11 @@ def render_page(lang):
   <div class="container footer-minimal"><span>{t["footer"]["line"]}</span></div>
 </footer>
 
+<div id="lightbox" class="lightbox" hidden aria-hidden="true">
+  <button class="lb-close" type="button" aria-label="{"بستن" if lang == "fa" else "Close"}">{CUSTOM["x"]}</button>
+  <img alt="">
+</div>
+
 <script>{js}</script>
 </body>
 </html>'''
@@ -471,7 +477,7 @@ Sitemap: {URL}/sitemap.xml
 - Name: {SITE["name"]} / {SITE["nameFa"]}
 - Role: {SITE["role"]["en"]} / {SITE["role"]["fa"]}
 - Resume (PDF): {URL}/assets/resume.pdf
-- TaskYar app: released on Myket — https://myket.ir/app/com.htmltoapk.taskyar
+- TaskYar app: released on Myket — https://myket.ir/app/com.mohabbati.taskyar
 - Approach: builds software products; uses AI as a development accelerator while keeping analysis, design and decisions on his own side.
 
 ## Skills
@@ -479,7 +485,7 @@ Sitemap: {URL}/sitemap.xml
 - Backend & Automation: Python, Django
 
 ## Projects
-- TaskYar (تسک‌یار): Android task-management app with a smart approach for simpler, more organized daily work. Released on Myket — https://myket.ir/app/com.htmltoapk.taskyar
+- TaskYar (تسک‌یار): Android task-management app with a smart approach for simpler, more organized daily work. Released on Myket — https://myket.ir/app/com.mohabbati.taskyar
 - FroshYar (فروش‌یار): sales-management app, currently in development; details and release will be introduced later.
 
 ## FAQ (short factual answers)
@@ -520,8 +526,11 @@ def main():
     checks = [
         ("no badanyar (fa)", "بدن‌یار" not in fa and "BADANYAR" not in fa.upper()),
         ("no badanyar (en)", "BadanYar" not in en),
+        ("project lightbox (v4.7.2)", 'data-lightbox' in fa and 'data-lightbox' in en
+            and 'id="lightbox"' in fa and 'id="lightbox"' in en
+            and "zoom-in" in fa and "zoom-in" in en),
         ("llms release consistency (v4.7)", "No public release link yet" not in llms
-            and "Released on Myket" in llms and "myket.ir/app/com.htmltoapk.taskyar" in llms),
+            and "Released on Myket" in llms and "myket.ir/app/com.mohabbati.taskyar" in llms),
         ("taskyar banner baked", "taskyar-banner.webp" in fa and "taskyar-banner.webp" in en),
         ("no logo on banner (v4)", "proj-logo" not in fa and "proj-logo" not in en),
         ("no chips on photo (v4)", "float-chip" not in fa and "float-chip" not in en),
@@ -537,7 +546,7 @@ def main():
             and 'class="g-sub"' not in fa),
         ("project statuses (v4.4)", "منتشرشده" in fa and "در حال توسعه" in fa
             and "Released" in en and "In development" in en and "statusBadge" not in fa
-            and "myket.ir/app/com.htmltoapk.taskyar" in fa and "myket.ir/app/com.htmltoapk.taskyar" in en
+            and "myket.ir/app/com.mohabbati.taskyar" in fa and "myket.ir/app/com.mohabbati.taskyar" in en
             and "تکمیل‌شده" not in fa and "Completed" not in en),
         ("light theme contrast (v4.4)", "#0c7565" in fa and "#07654a" in fa
             and "#94450a" in fa and "#0e8a76" not in fa and "#0e9f6e" not in fa),

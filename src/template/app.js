@@ -79,4 +79,44 @@
       if (h) a.setAttribute("href", a.getAttribute("data-target") + h);
     });
   });
+
+  /* ---------- project image lightbox ---------- */
+  var box = document.getElementById("lightbox");
+  if (box) {
+    var lbImg = box.querySelector("img");
+    var lbOpen = function (src, alt) {
+      lbImg.src = src;
+      lbImg.alt = alt || "";
+      box.hidden = false;
+      box.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(function () { box.classList.add("show"); });
+    };
+    var lbClose = function () {
+      box.classList.remove("show");
+      document.body.style.overflow = "";
+      window.setTimeout(function () {
+        box.hidden = true;
+        box.setAttribute("aria-hidden", "true");
+        lbImg.src = "";
+      }, 260);
+    };
+    document.querySelectorAll("[data-lightbox]").forEach(function (el) {
+      var act = function (e) {
+        e.preventDefault();
+        var im = el.querySelector("img");
+        lbOpen(el.getAttribute("data-lightbox"), im ? im.alt : "");
+      };
+      el.addEventListener("click", act);
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") act(e);
+      });
+    });
+    box.addEventListener("click", function (e) {
+      if (e.target === box || e.target.closest(".lb-close")) lbClose();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !box.hidden) lbClose();
+    });
+  }
 })();

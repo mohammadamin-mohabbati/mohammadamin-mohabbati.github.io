@@ -30,7 +30,7 @@ email = SITE["email"]
 tg = SITE["telegram"]["label"]
 gh = SITE["github"]["label"]
 web = SITE["url"].replace("https://", "")
-MYKET = "myket.ir/app/com.htmltoapk.taskyar"
+MYKET = "myket.ir/app/com.mohabbati.taskyar"
 
 def skills_sidebar():
     out = []
